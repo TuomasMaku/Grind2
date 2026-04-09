@@ -1,0 +1,55 @@
+:root{--bg:#0f1115;--surface:#171a21;--surface2:#1f2430;--text:#f5f7fb;--muted:#97a1b3;--accent:#d2ff3c;--orange:#ff9f43;--green:#3ddc97;--blue:#4aa8ff;--pink:#ff63b8;--push:#ff6b6b;--pull:#4dabf7;--cardio:#40c057;--legs:#f59f00;--run:#9775fa;--rest:#adb5bd;--border:#2c3340}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+.app-shell{max-width:1100px;margin:auto;padding:20px}
+.topbar,.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.nav{margin:16px 0}
+.nav-btn,button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px 14px;cursor:pointer}
+.nav-btn.active{background:var(--accent);color:#000;font-weight:700}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin:14px 0}
+.big{font-size:32px;font-weight:800}
+.moti-text{font-size:20px;font-weight:700}
+.perfect-badge,.tag,.cur-tag,.hist-ex-chip{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--surface2)}
+.progress{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.progress>div,#rankBar,#homeDailyBar{height:100%;background:var(--accent);width:0}
+.days-grid{display:grid;gap:12px}
+.day-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.day-header{display:flex;gap:16px;padding:14px;cursor:pointer;align-items:center}
+.day-detail{display:none;padding:0 14px 14px}
+.day-card.open .day-detail{display:block}
+.day-card.cur-day-card{outline:2px solid var(--accent)}
+.ex-row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);margin:8px 0;cursor:pointer}
+.ex-row.done{background:rgba(61,220,151,.15);text-decoration:line-through}
+.ring-bg,.ring-fill,.ring-fill-lg{fill:none;stroke-width:4;stroke-linecap:round}
+.ring-bg{stroke:#2f3746}
+.ring-fill,.ring-fill-lg{stroke:var(--accent);transform:rotate(-90deg);transform-origin:50% 50%;stroke-dasharray:94;stroke-dashoffset:94}
+.ring-fill-lg{stroke-dasharray:188;stroke-dashoffset:188}
+.ring-wrap,.ring-wrap-lg{position:relative;display:grid;place-items:center}
+.ring-num,.ring-wrap-lg #ringPct{position:absolute}
+.challenge-card{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:var(--surface2);padding:12px;border-radius:16px;margin-top:12px}
+.ch-icon{font-size:28px}
+.ch-btns{display:flex;gap:8px;margin:8px 0 14px}
+.ch-btn.primary{background:var(--accent);color:#000}
+.ch-bar-wrap,.hist-bar-wrap,.ex-total-bar-wrap{height:8px;background:#2a3140;border-radius:999px;overflow:hidden}
+.ch-bar,.hist-bar,.ex-total-bar{height:100%;background:var(--accent)}
+.completed{outline:2px solid var(--green)}
+.toggle{width:56px;height:32px;background:#394150;border-radius:999px;position:relative;cursor:pointer}
+.toggle:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on{background:var(--accent)}
+.toggle.on:after{left:28px}
+.timer-display{font-size:40px;font-weight:800}
+.timer-btns{display:flex;gap:8px;flex-wrap:wrap}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ex-total-row,.hist-row{display:grid;gap:12px;align-items:center}
+.ex-total-row{grid-template-columns:40px 1fr auto;padding:10px 0}
+.hist-row{grid-template-columns:70px 1fr auto;padding:12px 0;border-bottom:1px solid var(--border)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;padding:20px}
+.overlay.show{display:grid}
+.modal{max-width:420px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px}
+@media (max-width:700px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .day-header,.challenge-card,.hist-row{grid-template-columns:1fr}
+  .topbar,.nav{flex-direction:column;align-items:flex-start}
+}

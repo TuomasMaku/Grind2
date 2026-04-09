@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Training App</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><h1 id="homeTitle">Bonjour Thomas 💪</h1><div id="homeDate"></div></header>
+    <nav class="nav"><button id="btn-home" class="nav-btn active" onclick="switchTab('home')">Home</button><button id="btn-stats" class="nav-btn" onclick="switchTab('stats')">Stats</button></nav>
+    <main>
+      <section id="tab-home" class="tab-content active">
+        <div class="card"><div id="motiText" class="moti-text"></div><div id="perfectBadge" class="perfect-badge progress">🟠 En cours</div></div>
+        <div class="card"><h2>Streak</h2><div id="streakNum" class="big">0</div><div id="streakSub"></div><div id="streakFire"></div></div>
+        <div class="card"><h2>Rang</h2><div id="rankBadge"></div><div id="rankName"></div><div class="progress"><div id="rankBar"></div></div><div id="rankNext"></div></div>
+        <div class="card"><h2>Cycle</h2><button id="startCycleBtn">⟳ Démarrer un nouveau cycle aujourd'hui</button><button id="skipBtn" style="display:none">Skip séance</button><div id="cyclePctLabel"></div><div id="cycleDots" class="cycle-dots"></div><div id="homeCyclePct"></div><div id="homeCycleSub"></div></div>
+        <div id="nextCard" class="card next-card"><h2 id="nextTitle"></h2><div id="nextMeta"></div></div>
+        <div class="card"><h2>Défi quotidien</h2><div class="ring-wrap-lg"><svg width="80" height="80" viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="30"></circle><circle class="ring-fill-lg" id="ringFill" cx="40" cy="40" r="30"></circle></svg><div id="ringPct">0%</div></div><div><span id="totalDone">0</span> / <span id="totalTarget">0</span></div><div class="progress"><div id="homeDailyBar"></div></div><div id="homeDailyPct"></div><div id="challenges"></div><button id="resetDefi">Reset défi</button></div>
+        <div class="card"><h2>Programme</h2><div id="daysGrid" class="days-grid"></div><button id="resetProg">Reset programme</button></div>
+        <div class="card"><h2>Hardcore</h2><div id="hardcoreToggle" class="toggle" onclick="toggleHardcore()"></div><div id="hardcoreSub"></div></div>
+        <div class="card"><h2>Timer</h2><div id="timerDisplay" class="timer-display">00:00</div><div class="timer-btns"><button onclick="startTimer(60)">1 min</button><button onclick="startTimer(180)">3 min</button><button onclick="stopTimer()">Stop</button></div></div>
+        <div class="card"><h2>Backup</h2><button onclick="exportData()">Exporter</button><input type="file" accept="application/json" onchange="handleImport(event)"></div>
+      </section>
+      <section id="tab-stats" class="tab-content">
+        <div class="card stats-grid"><div><div id="statDaysDone" class="big">0</div><div>Jours complets</div></div><div><div id="statBestStreak" class="big">0</div><div>Meilleur streak</div></div><div><div id="statTotalReps" class="big">0</div><div>Total reps</div></div><div><div id="statDiscipline" class="big">—</div><div>Discipline</div></div></div>
+        <div class="card"><h2>Totaux exercices</h2><div id="exTotals"></div></div>
+        <div class="card"><h2>Historique</h2><div id="historyList"></div></div>
+        <button id="resetStats">Reset stats</button>
+      </section>
+    </main>
+  </div>
+
+  <div id="levelUpOverlay" class="overlay"><div class="modal"><h2>Niveau supérieur</h2><img id="levelUpImg" alt="rank"><div id="levelUpRank"></div><p id="levelUpSub"></p><button onclick="closeLevelUpModal()">OK</button></div></div>
+  <div id="hardcoreOverlay" class="overlay"><div class="modal"><h2 id="hcTitle"></h2><p id="hcSub"></p><button onclick="closeHardcoreFail()">OK</button></div></div>
+  <div id="modalSkipOverlay" class="overlay"><div class="modal"><h2 id="modalSkipTitle"></h2><p id="modalSkipSub"></p><button id="modalSkipCancel">Annuler</button><button id="modalSkipConfirm">Confirmer</button></div></div>
+  <div id="modalCycleOverlay" class="overlay"><div class="modal"><h2>Redémarrer le cycle ?</h2><button id="modalCycleCancel">Annuler</button><button id="modalCycleConfirm">Confirmer</button></div></div>
+  <div id="modalStatsOverlay" class="overlay"><div class="modal"><h2>Reset stats ?</h2><button id="modalStatsCancel">Annuler</button><button id="modalStatsConfirm">Confirmer</button></div></div>
+  <div id="modalOverlay" class="overlay"><div class="modal"><h2>Recharger l'app ?</h2><p>Le reset complet recharge cette version refactorée.</p><button id="modalCancel">Annuler</button><button id="modalConfirm">Recharger</button></div></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
